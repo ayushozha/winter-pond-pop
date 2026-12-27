@@ -1,0 +1,17 @@
+{
+  "name": "winter-pond-pop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keep a silver pinball bouncing through a frog’s pond party. Hit all three lilies for a confetti bonus before the last ball drains.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/pond-pop/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/pond-pop/pinball.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py pond-pop"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
