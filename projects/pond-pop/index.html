@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003e39">
+<title>Pond Pop! · Party Pinball</title>
+<link rel="stylesheet" href="pop.css">
+<script defer src="pinball.js"></script>
+<script defer src="cabinet.js"></script>
+<script defer src="play.js"></script>
+</head><body>
+<main data-mode="load">
+  <h1 class="hidden">Pond Pop!</h1>
+  <canvas id="board" role="img" aria-label="Party pinball table with three lotus bumpers, two pink slingshots and orange flippers"></canvas>
+  <button class="round" id="sound" aria-label="Game sounds" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/>
+    <path class="on" d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+  </button>
+  <button class="round" id="help" aria-label="How to play">?</button>
+  <section class="panel" aria-label="Scoreboard">
+    <div id="readout">
+      <div><span>Score</span><b id="points">0000</b></div>
+      <div><span>Balls</span><b id="lives" role="img"></b></div>
+    </div>
+    <button id="start" disabled>Loading</button>
+    <p id="cue">A / D &nbsp; Flippers</p>
+  </section>
+  <button class="flip" id="left" aria-label="Left flipper">A</button>
+  <button class="flip" id="right" aria-label="Right flipper">D</button>
+  <p class="hidden" id="reader" aria-live="polite"></p>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">Party pinball</h2>
+    <p>Launch the ball with Space. Tap either half of the pond to flip, or hold A and D. The left and right arrow keys work too.</p>
+    <p>Hit a lily for 100 points. Light all three for a 500 point party bonus. Pink bumpers score 25. Keep your three balls clear of the drain.</p>
+    <p>Press P between shots to pause or resume. The sound button mutes the game.</p>
+    <button id="back">Back to the pond</button>
+    <button id="reset">Reset game</button>
+  </dialog>
+</main>
+</body></html>

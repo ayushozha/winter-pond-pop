@@ -1,0 +1,53 @@
+@font-face{font-family:Party;src:url(assets/alfa-slab-one-latin-400-normal.woff2);font-weight:400;font-display:swap}
+:root{--u:min(1vw,1.6dvh);--cream:#fff0c7;--ink:#001e13;color:var(--cream);background:#003632;font:400 16px Party,Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body,main{margin:0;height:100dvh;width:100%;overflow:hidden}
+main{position:relative;user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+h1,h2,p{margin:0}
+button{font:inherit;border:none;padding:0;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:not(:disabled):hover{filter:brightness(1.08)}
+button:active{translate:0 2px}
+.round{position:absolute;top:2dvh;display:grid;place-items:center;width:1.36em;height:1.36em;border-radius:50%;background:var(--cream);font-size:clamp(24px,calc(3.27*var(--u)),64px);border:solid .1em var(--ink);line-height:1}
+#sound{left:1.7vw}
+#help{right:1.7vw;font-weight:900;font-family:Arial,sans-serif}
+#sound svg{width:84%;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor;stroke-width:2}
+#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+.panel{position:absolute;top:calc(50% + 10.4*var(--u));left:calc(50% - 26.6*var(--u));transform:translateX(-50%);text-align:center;font-size:calc(2.05*var(--u));width:calc(34*var(--u));text-transform:uppercase;letter-spacing:.064em;text-shadow:0 .12em .05em var(--ink)}
+#readout{display:flex;align-items:center;justify-content:space-between}
+#readout div{width:49%}
+#readout span{display:inline-block;padding:0 .4em .11em;border-bottom:.1em solid #00cdc5;line-height:1.15}
+#readout b{display:block;font-size:2em;color:white;font-weight:400;line-height:1.3;letter-spacing:-.017em}
+#lives{height:1.3em;display:flex!important;align-items:center;justify-content:center;gap:.14em}
+#lives i{display:inline-block;width:.88em;height:.88em;background:url(assets/parts.png) 88.85% 11.5%/268% auto no-repeat}
+#start,#back,.flip{background:linear-gradient(#ffe950,#ffcb04 73%,#ffa404);border:.066em solid var(--ink);border-radius:2em;box-shadow:inset 0 .095em #fffbb2,inset 0 -.12em #ff8e02,0 .076em var(--ink),0 .14em .12em #00261c70;text-transform:uppercase;line-height:1.03}
+#start{font-size:1.93em;margin-top:.15em;width:92%;min-height:1.86em;padding:.19em .3em .29em;letter-spacing:.05em}
+#start:disabled{opacity:.7;cursor:wait}
+#cue{font-size:.82em;margin-top:.55em;line-height:1.08}
+.flip{display:none;touch-action:none}
+dialog{width:min(91vw,27em);max-height:90dvh;border:.18em solid var(--ink);background:#fff4d1;color:var(--ink);font:700 clamp(16px,2.4dvh,24px)/1.37 Arial,sans-serif;padding:1.6em;text-align:center;border-radius:1.5em}
+dialog::backdrop{background:#001b1bb0}
+dialog h2{font:400 1.65em/1.16 Party,serif}
+dialog p{margin:.82em auto}
+#back{font:400 1em Party,serif;padding:.6em 1.2em}
+#reset{display:block;background:none;text-decoration:underline;text-underline-offset:.2em;margin:1em auto 0}
+@media(max-aspect-ratio:104/100){
+ .round{font-size:min(6.8vw,4.3dvh);top:2.7dvh}
+ .panel{inset:0;transform:none;pointer-events:none;font-size:min(3.82vw,2.18dvh);width:100%}
+ #readout{position:absolute;top:5.2dvh;right:10%;width:47%}
+ #readout b{font-size:1.85em}
+ #start{font-size:min(5.9vw,3.85dvh);width:48vw;min-height:2.45em;position:absolute;left:50%;bottom:5.2%;transform:translateX(-50%);pointer-events:auto}
+ #cue{position:absolute;bottom:1.45%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1em}
+ .flip{display:grid;place-items:center;position:absolute;bottom:5.1%;font-size:min(6.54vw,4.3dvh);width:min(18vw,10.1dvh);height:min(15vw,9dvh);background:linear-gradient(#ffac21,#ff6e19)}
+ #left{left:3%}
+ #right{right:3%}
+ .flip[data-on=true]{background:#ffea76}
+}
+@media(max-height:445px) and (min-aspect-ratio:104/100){
+ dialog{width:min(91vw,42em);font-size:14px;padding:1.2em}
+ dialog p{margin:.61em}
+ #back,#reset{display:inline-block;margin:.2em .7em}
+}
